@@ -2,7 +2,6 @@
 
 import { motion, type Easing } from "framer-motion";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
     InstagramLogo,
     LinkedinLogo,
@@ -41,8 +40,6 @@ const legalLinks = [
 ] as const;
 
 export default function Footer() {
-    const pathname = usePathname();
-
     return (
         <footer className="relative w-full overflow-hidden bg-background pt-12 pb-8 font-sans">
             <motion.div
@@ -135,7 +132,6 @@ export default function Footer() {
                         <span key={name} className="flex items-center gap-4">
                             <Link
                                 href={href}
-                                scroll={pathname === href}
                                 className="transition-colors duration-200 hover:text-foreground"
                             >
                                 {name}

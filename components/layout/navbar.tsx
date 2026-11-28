@@ -65,21 +65,16 @@ export default function Navbar({
                 ? document.getElementById(targetId)
                 : null;
 
-            const behavior = window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches
-                ? "auto"
-                : "smooth";
-
             if (target) {
+                const behavior = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches
+                    ? "auto"
+                    : "smooth";
+
                 target.scrollIntoView({
                     behavior,
                     block: "start",
-                });
-            } else {
-                window.scrollTo({
-                    top: 0,
-                    behavior,
                 });
             }
         });

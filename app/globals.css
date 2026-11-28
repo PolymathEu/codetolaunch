@@ -116,13 +116,18 @@
   }
 }
 
-html {
+html[data-scroll-behavior="smooth"] {
   scroll-behavior: smooth;
   scroll-padding-top: 0;
 }
 
+html:has([data-legal="true"]) {
+  scroll-behavior: auto !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  html[data-scroll-behavior="smooth"] {
     scroll-behavior: auto;
   }
 }
