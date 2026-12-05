@@ -97,7 +97,7 @@ export default function Sections() {
             <section className="border-t border-dove/70 py-20 sm:py-24">
                 <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 md:grid-cols-2 md:items-center md:gap-16 sm:px-8">
                     <div className="order-2 rounded-2xl bg-cream p-6 sm:p-10 md:order-1">
-                        <p className="font-mono text-xs leading-5 text-fog">MarketPilot</p>
+                        <p className="font-mono text-xs leading-5 text-fog">Market Pilot</p>
                         <ul className="mt-6 divide-y divide-dove/70">
                             {["Positioning", "Pricing", "Go-to-Market", "Conversion", "Retention"].map((item) => (
                                 <li key={item} className="py-4 text-lg text-jet-ink first:pt-0 last:pb-0">{item}</li>
@@ -109,7 +109,7 @@ export default function Sections() {
                             Your AI marketing strategist, included.
                         </h2>
                         <p className="mt-6 text-base leading-7 text-steel">
-                            Most founders build a great product and have no idea how to market it. MarketPilot is a Claude skill that helps you define your positioning, set your pricing, plan your Go-to-Market, and improve conversion and retention, based on your actual business, not generic templates.
+                            Most founders build a great product and have no idea how to market it. Market Pilot is a Claude skill that helps you define your positioning, set your pricing, plan your Go-to-Market, and improve conversion and retention, based on your actual business, not generic templates.
                         </p>
                     </div>
                 </div>

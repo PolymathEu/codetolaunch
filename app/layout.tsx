@@ -14,7 +14,7 @@ const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 const SITE_NAME = "Code To Launch";
 const TITLE = "Code To Launch: Skip the setup. Ship this week.";
 const DESCRIPTION =
-  "Code To Launch gives you a production-ready Next.js SaaS boilerplate and a built-in AI marketing strategist. Stop configuring. Start building.";
+  "Code To Launch gives you a production-ready Next.js SaaS boilerplate and a built-in AI marketing strategist.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

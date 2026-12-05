@@ -10,7 +10,7 @@ const checkoutUrl = process.env.NEXT_PUBLIC_CHECKOUT_URL;
 
 const included = [
     "Code To Launch boilerplate (private repo access)",
-    "MarketPilot Claude skill",
+    "Market Pilot Claude skill",
     "Full documentation",
     "All future updates",
     "Lifetime access",
@@ -23,7 +23,7 @@ const questions = [
             "A production ready Next.js 16 SaaS boilerplate. Everything wired up, auth, payments, database, email, file uploads, background jobs, rate limiting.",
     },
     {
-        question: "What is MarketPilot?",
+        question: "What is Market Pilot?",
         answer:
             "A Claude AI skill that acts as your personal marketing strategist. It helps you shape your positioning, set your price, plan how to reach customers, and improve conversion and retention, based on your business.",
     },

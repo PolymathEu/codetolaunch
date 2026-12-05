@@ -5,7 +5,7 @@ import { LinkButton } from "@/components/ui/button";
 const HEADLINE = 'Skip the setup. Ship this week.';
 
 const SUBHEAD =
-    'Code To Launch gives you a production-ready Next.js SaaS boilerplate and a built-in AI marketing strategist. Stop configuring. Start building.';
+    'Code To Launch gives you a production ready Next.js SaaS boilerplate and a built in AI marketing strategist.';
 
 export default function Hero() {
     const checkoutUrl = process.env.NEXT_PUBLIC_CHECKOUT_URL;
