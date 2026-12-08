@@ -16,7 +16,7 @@
 
 A bundle of two things:
 
-1. **Code To Launch** — A production-ready Next.js 15 SaaS boilerplate. Everything wired up, auth, payments, database, email, file uploads, background jobs, rate limiting. Clone it, fill your `.env`, start building your actual product on day one.
+1. **Code To Launch** — A production-ready Next.js 15 SaaS boilerplate. Everything wired up: auth, payments, database, email, and rate limiting. Clone it, fill your `.env`, start building your actual product on day one.
 
 2. **MarketPilot:** A Claude AI skill that acts as your personal marketing strategist. It covers positioning, pricing, go to market, conversion, and retention with a strategy built around your specific business.
 
@@ -69,8 +69,8 @@ A bundle of two things:
 - Code To Launch eliminates that entirely.
 
 ### Product Section — Code To Launch Boilerplate
-- Headline: **Everything wired up. Nothing to configure.**
-- Body: Auth, payments, database, email, file uploads, background jobs, rate limiting. All set up with the latest stack, strict TypeScript, clean commits, and full documentation. Clone, fill your `.env`, ship.
+- Headline: **Everything wired up. Just add your API keys.**
+- Body: Auth, payments, database, email, rate limiting, analytics, SEO ready. All set up with the latest stack, strict TypeScript, clean commits, and full documentation. Clone, fill your `.env`, ship.
 
 ### Product Section — MarketPilot
 - Headline: **Your AI marketing strategist, included.**
@@ -79,7 +79,7 @@ A bundle of two things:
 ### Stack Section
 - Headline: **Built with the right tools.**
 - Body: No outdated packages. No bloat. Every library chosen for a reason.
-- List: Next.js 15, TypeScript strict, Tailwind v4, shadcn/ui, Better Auth, Drizzle ORM, Supabase, Polar.sh, Resend, Trigger.dev, Upstash Redis, Uploadthing, PostHog, Sentry
+- List: Next.js 16, TypeScript strict, Tailwind v4, shadcn/ui, Better Auth, Drizzle ORM, Supabase, Polar.sh, Resend, Upstash Redis, PostHog, Sentry
 
 ### Pricing Section
 - Headline: **One price. Everything included.**
@@ -104,7 +104,7 @@ A bundle of two things:
 
 ## CTAs
 
-- Primary: **Get Code To Launch — $99**
+- Primary: **Get Code To Launch $99**
 - Secondary: **View the stack**
 - Urgency note (optional): Price increases after launch week.
 

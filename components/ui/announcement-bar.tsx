@@ -1,4 +1,3 @@
-
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -14,12 +13,6 @@ export function AnnouncementBar({
     onClose,
 }: AnnouncementBarProps) {
     const shouldReduceMotion = useReducedMotion();
-
-    const proUrl = process.env.NEXT_PUBLIC_CHECKOUT_URL;
-
-    if (!proUrl) {
-        throw new Error("Missing NEXT_PUBLIC_CHECKOUT_URL");
-    }
 
     return (
         <AnimatePresence initial={false}>
@@ -48,30 +41,27 @@ export function AnnouncementBar({
                     }}
                     className="sticky top-0 z-[60] flex h-9 w-full items-center justify-center border-b border-border bg-gradient-to-r from-[#fcd9d9] via-[#fdf2da] to-[#d6e5ff] px-10 text-xs text-zinc-950 sm:h-10 sm:px-12 sm:text-sm dark:text-zinc-900"
                 >
-
                     <a
-                        href={proUrl}
+                        href="#marketpilot"
                         className="flex min-w-0 max-w-full items-center justify-center gap-1.5 text-center font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        aria-label="Get Code To Launch for $99"
                     >
                         <span className="text-center font-normal leading-tight">
-                            Skip the setup. Ship this week.
+                            MarketPilot is included.
                         </span>
 
                         <motion.span
                             whileHover={shouldReduceMotion ? undefined : { x: 1.5 }}
                             whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                             transition={{ duration: 0.18, ease: "easeOut" }}
-                            className="group inline-flex shrink-0 items-center font-normal underline-offset-4 hover:underline"
+                            className="inline-flex shrink-0 items-center font-normal underline-offset-4 hover:underline"
                         >
-                            Get lifetime access
+                            See what&rsquo;s inside
 
                             <span className="ml-1 hidden sm:inline-flex">
-                                <ArrowRight className="h-3.5 w-3.5" />
+                                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                             </span>
                         </motion.span>
                     </a>
-
 
                     <motion.button
                         type="button"
@@ -86,7 +76,7 @@ export function AnnouncementBar({
                         className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-md p-1 text-zinc-700 transition-colors hover:bg-black/5 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:right-4"
                         aria-label="Close announcement"
                     >
-                        <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                        <X aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </motion.button>
                 </motion.div>
             )}

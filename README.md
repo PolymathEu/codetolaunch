@@ -30,9 +30,9 @@ Production-ready Next.js 16 SaaS starter for founders who want to ship fast, not
 
 ### Boilerplate
 
-A fully configured Next.js 16 codebase with auth, payments, database, email, file uploads, background jobs, and rate limiting, all wired up and ready to go. Clone, fill your `.env`, and start building your actual product.
+A fully configured Next.js 16 codebase with auth, payments, database, email, and rate limiting, all wired up and ready to go. Clone, fill your `.env`, and start building your actual product.
 
-### [MarketPilot](https://iamzeiyn.notion.site/Market-Pilot-3b6128b86ed380149356c8da20fb2ae1) *(Claude Skill)*
+### [MarketPilot](https://github.com/PolymathEu/market-pilot) *(Claude Skill)*
 
 An AI marketing strategist built as a Claude skill. Drop it into your workflow and get instant help with positioning, pricing, Go-to-Market strategy, conversion, and retention, tailored to your specific business.
 
@@ -48,9 +48,7 @@ An AI marketing strategist built as a Claude skill. Drop it into your workflow a
 | Database | `Drizzle ORM` `Supabase` |
 | Payments | `Polar.sh` |
 | Email | `Resend` |
-| Jobs | `Trigger.dev` |
 | Cache / Rate limit | `Upstash Redis` |
-| Uploads | `Uploadthing` |
 | Analytics | `PostHog` |
 | Monitoring | `Sentry` |
 

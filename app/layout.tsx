@@ -1,24 +1,25 @@
-
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 
 import SiteHeader from "@/components/layout/site-header";
 import Footer from "@/components/layout/footer";
+import { siteUrl as SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
-const SITE_URL = "https://codetolaunch.pages.dev";
 const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 const SITE_NAME = "Code To Launch";
 const TITLE = "Code To Launch: Skip the setup. Ship this week.";
 const DESCRIPTION =
   "Code To Launch gives you a production-ready Next.js SaaS boilerplate and a built-in AI marketing strategist.";
+const X_HANDLE = "@iamzeiyn";
+const X_URL = "https://x.com/iamzeiyn";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: TITLE, template: `%s — ${SITE_NAME}` },
+  title: { default: TITLE, template: `%s | ${SITE_NAME}` },
   description: DESCRIPTION,
   keywords: [
     "nextjs boilerplate",
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "Code To Launch — Next.js SaaS Boilerplate",
+        alt: "Code To Launch: Next.js SaaS Boilerplate",
       },
     ],
   },
@@ -53,8 +54,8 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     images: [OG_IMAGE_URL],
-    creator: "@iamzeiyn",
-    site: "@iamzeiyn",
+    creator: X_HANDLE,
+    site: X_HANDLE,
   },
 };
 
@@ -65,7 +66,7 @@ export const viewport: Viewport = {
 };
 
 // Structured data for search engines.
-// Keep in sync with SITE_URL, SITE_NAME, and DESCRIPTION.
+// Keep in sync with SITE_URL, SITE_NAME, DESCRIPTION, and the price on the pricing section.
 function JsonLd() {
   const data = {
     "@context": "https://schema.org",
@@ -75,7 +76,7 @@ function JsonLd() {
         "@id": `${SITE_URL}/#org`,
         name: SITE_NAME,
         url: SITE_URL,
-        sameAs: ["https://x.com/zeiynz"],
+        sameAs: [X_URL],
       },
       {
         "@type": "Product",
@@ -84,6 +85,13 @@ function JsonLd() {
         description: DESCRIPTION,
         image: OG_IMAGE_URL,
         brand: { "@id": `${SITE_URL}/#org` },
+        offers: {
+          "@type": "Offer",
+          price: "99",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: SITE_URL,
+        },
       },
     ],
   };

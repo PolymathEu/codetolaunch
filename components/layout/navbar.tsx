@@ -158,7 +158,7 @@ export default function Navbar({
                     {/* Mobile checkout icon */}
                     <Link
                         href={checkoutHref}
-                        aria-label="Get Code To Launch — $99"
+                        aria-label="Get instant access "
                         className="col-start-3 inline-flex size-10 shrink-0 items-center justify-self-end text-fog transition-colors duration-200 hover:text-jet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jet-ink md:hidden"
                     >
                         <ArrowUpRight aria-hidden="true" size={20} />
@@ -170,7 +170,7 @@ export default function Navbar({
                         size="sm"
                         className="hidden h-10 min-h-10 shrink-0 text-sm transition-all duration-200 ease-out hover:opacity-90 active:scale-[0.98] md:col-start-3 md:justify-self-end md:inline-flex"
                     >
-                        Get Code To Launch — $99
+                        Get instant access
                     </LinkButton>
                 </div>
 
@@ -224,7 +224,7 @@ export default function Navbar({
                                     onClick={() => setMenuOpen(false)}
                                     className="mt-5 min-h-11 w-full px-4 py-2"
                                 >
-                                    Get Code To Launch — $99
+                                    Get instant access
                                 </LinkButton>
                             </div>
                         </motion.div>

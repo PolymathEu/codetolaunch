@@ -25,7 +25,7 @@ export default function Hero() {
                         scroll={false}
                         className="min-h-12 px-5 py-3"
                     >
-                        Get Code To Launch
+                        Get instant access
                         <ArrowUpRight aria-hidden="true" className="size-4" />
                     </LinkButton>
                 </div>

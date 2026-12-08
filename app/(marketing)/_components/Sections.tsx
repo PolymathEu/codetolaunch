@@ -5,9 +5,9 @@ const features = [
     "Payments",
     "Database",
     "Email",
-    "File uploads",
-    "Background jobs",
     "Rate limiting",
+    "Analytics",
+    "SEO ready",
 ] as const;
 
 const trustPoints = [
@@ -16,6 +16,14 @@ const trustPoints = [
     "Human-written documentation",
     "Built by a founder, for founders",
     "No AI slop",
+] as const;
+
+const marketPilotTopics = [
+    "Positioning",
+    "Pricing",
+    "Go-to-Market",
+    "Conversion",
+    "Retention",
 ] as const;
 
 const stack = [
@@ -28,11 +36,9 @@ const stack = [
     "Supabase",
     "Polar.sh",
     "Resend",
-    "Trigger.dev",
     "Upstash Redis",
-    "Uploadthing",
     "PostHog",
-    "Sentry",
+    "Zod",
 ] as const;
 
 export default function Sections() {
@@ -54,10 +60,10 @@ export default function Sections() {
                 <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 md:grid-cols-2 md:items-start md:gap-16 sm:px-8">
                     <div>
                         <h2 className="max-w-[760px] text-balance text-3xl font-normal leading-[1.08] tracking-[-0.025em] text-jet-ink sm:text-4xl md:text-5xl">
-                            Everything wired up. Nothing to configure.
+                            Everything wired up. Just add your API keys.
                         </h2>
                         <p className="mt-6 max-w-[560px] text-base leading-7 text-steel">
-                            Auth, payments, database, email, file uploads, background jobs, rate limiting. All set up with the latest stack, strict TypeScript, clean commits, and full documentation. Clone, fill your <code>.env</code>, ship.
+                            Auth, payments, database, email, rate limiting, analytics, and SEO. All set up with the latest stack, strict TypeScript, clean commits, and full documentation. Clone, add your API keys, ship.
                         </p>
                         <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
                             {features.map((feature) => (
@@ -94,12 +100,14 @@ export default function Sections() {
                 </div>
             </section>
 
-            <section className="border-t border-dove/70 py-20 sm:py-24">
+            <section id="marketpilot" className="scroll-mt-24 border-t border-dove/70 py-20 sm:py-24">
                 <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 md:grid-cols-2 md:items-center md:gap-16 sm:px-8">
                     <div className="order-2 rounded-2xl bg-cream p-6 sm:p-10 md:order-1">
-                        <p className="font-mono text-xs leading-5 text-fog">Market Pilot</p>
-                        <ul className="mt-6 divide-y divide-dove/70">
-                            {["Positioning", "Pricing", "Go-to-Market", "Conversion", "Retention"].map((item) => (
+                        <p className="font-mono text-xs leading-5 text-jet-ink">MarketPilot</p>
+                        <p className="mt-1 text-sm leading-6 text-fog">AI marketing strategist, a Claude skill</p>
+                        <p className="mt-6 text-xs leading-5 text-fog">Covers</p>
+                        <ul className="mt-3 divide-y divide-dove/70">
+                            {marketPilotTopics.map((item) => (
                                 <li key={item} className="py-4 text-lg text-jet-ink first:pt-0 last:pb-0">{item}</li>
                             ))}
                         </ul>
@@ -109,7 +117,7 @@ export default function Sections() {
                             Your AI marketing strategist, included.
                         </h2>
                         <p className="mt-6 text-base leading-7 text-steel">
-                            Most founders build a great product and have no idea how to market it. Market Pilot is a Claude skill that helps you define your positioning, set your pricing, plan your Go-to-Market, and improve conversion and retention, based on your actual business, not generic templates.
+                            A great product still needs a plan to reach customers. MarketPilot is a Claude skill that helps you define your positioning, set your pricing, plan your Go-to-Market, and improve conversion and retention, based on your actual business, not generic templates.
                         </p>
                     </div>
                 </div>
@@ -121,11 +129,14 @@ export default function Sections() {
                         Built with the right tools.
                     </h2>
                     <p className="mt-4 max-w-[520px] text-base leading-7 text-steel">
-                        No outdated packages. No bloat. Every library chosen for a reason.
+                        Current stable versions. No bloat. Every library chosen for a reason.
                     </p>
                     <ul className="mt-8 flex flex-wrap gap-3">
                         {stack.map((item) => (
-                            <li key={item} className="rounded-full border border-dove px-4 py-2 font-mono text-xs leading-5 text-steel sm:text-sm">
+                            <li
+                                key={item}
+                                className="select-none rounded-full border border-dove px-4 py-2 font-mono text-xs leading-5 text-steel transition duration-150 ease-out hover:-translate-y-0.5 hover:scale-[1.04] hover:border-fog hover:text-jet-ink active:scale-[0.97] active:duration-75 motion-reduce:transition-colors motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:active:scale-100 sm:text-sm"
+                            >
                                 {item}
                             </li>
                         ))}
