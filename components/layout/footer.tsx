@@ -1,15 +1,14 @@
 "use client";
 
-import { motion, type Easing } from "framer-motion";
 import Link from "next/link";
+import { Signature } from "@/components/ui/signature";
+
 import {
     InstagramLogo,
     LinkedinLogo,
     ThreadsLogo,
     YoutubeLogo,
 } from "@phosphor-icons/react";
-
-const smoothEase: Easing = [0.22, 1, 0.36, 1];
 
 const socialLinks = [
     {
@@ -41,44 +40,28 @@ const legalLinks = [
 
 export default function Footer() {
     return (
-        <footer className="relative w-full overflow-hidden bg-background pt-12 pb-8 font-sans">
-            <motion.div
-                initial={{ opacity: 0, scale: 0.98, y: 60 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                    duration: 1.5,
-                    delay: 0.2,
-                    ease: smoothEase,
-                }}
-                className="relative flex w-full items-center justify-center"
-            >
-                <h2
-                    aria-hidden="true"
-                    className="
-            bg-gradient-to-b
-            from-foreground/10
-            via-foreground/5
-            to-transparent
-            bg-clip-text
-            text-[10vw]
-            leading-[0.8]
-            font-black
-            tracking-[-0.08em]
-            text-transparent
-          "
+        <footer className="relative w-full overflow-hidden border-t border-border/50 bg-background font-sans">
+            <div className="mx-auto flex w-full max-w-7xl flex-col items-center px-5 pb-8 pt-10 sm:px-8 sm:pt-14 md:pt-16">
+                {/* SIGNATURE WORDMARK */}
+
+                <div className="mb-10 flex w-full max-w-5xl items-center justify-center px-1 sm:mb-12 sm:px-4">
+                    <Signature
+                        text="Code To Launch"
+                        color="currentColor"
+                        duration={1.2}
+                        delay={0}
+                        inView
+                        once
+                        className="text-foreground"
+                    />
+                </div>
+
+                {/* SOCIAL LINKS */}
+
+                <nav
+                    aria-label="Social links"
+                    className="mb-7 flex items-center justify-center gap-5 sm:gap-6"
                 >
-                    CODE TO LAUNCH
-                </h2>
-
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"
-                />
-            </motion.div>
-
-            <div className="relative z-20 mt-10 flex flex-col items-center gap-5 px-6">
-                <nav aria-label="Social links" className="flex items-center gap-2">
                     {socialLinks.map(({ name, href, icon: Icon }) => (
                         <Link
                             key={name}
@@ -87,57 +70,30 @@ export default function Footer() {
                             rel="noopener noreferrer"
                             aria-label={name}
                             title={name}
-                            className="
-                group relative flex size-10 items-center justify-center
-                overflow-hidden rounded-full
-                border border-foreground/[0.08]
-                bg-foreground/[0.025]
-                text-muted-foreground
-                backdrop-blur-xl
-                transition-all duration-300 ease-out
-                hover:-translate-y-0.5
-                hover:border-foreground/[0.14]
-                hover:bg-foreground/[0.06]
-                hover:text-foreground
-                active:translate-y-0
-                active:scale-95
-              "
+                            className="flex size-9 items-center justify-center rounded-full text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:text-foreground"
                         >
-                            <span
-                                aria-hidden="true"
-                                className="
-                  pointer-events-none absolute inset-x-2 top-px h-px
-                  bg-gradient-to-r
-                  from-transparent
-                  via-foreground/15
-                  to-transparent
-                "
-                            />
-
-                            <Icon
-                                aria-hidden="true"
-                                size={18}
-                                weight="regular"
-                                className="relative z-10 transition-transform duration-300 group-hover:scale-105"
-                            />
+                            <Icon size={19} weight="regular" aria-hidden="true" />
                         </Link>
                     ))}
                 </nav>
 
+                {/* LEGAL LINKS */}
+
                 <nav
                     aria-label="Legal links"
-                    className="flex items-center gap-4 text-xs font-medium tracking-wide text-muted-foreground/70 md:text-sm"
+                    className="mb-7 flex items-center justify-center gap-4 text-xs font-medium tracking-wide text-muted-foreground/70 sm:text-sm"
                 >
                     {legalLinks.map(({ name, href }, index) => (
                         <span key={name} className="flex items-center gap-4">
                             <Link
                                 href={href}
-                                className="transition-colors duration-200 hover:text-foreground"
+                                className="transition-colors duration-300 hover:text-foreground"
                             >
                                 {name}
                             </Link>
+
                             {index < legalLinks.length - 1 && (
-                                <span aria-hidden="true" className="text-muted-foreground/30">
+                                <span aria-hidden="true" className="text-muted-foreground/40">
                                     ·
                                 </span>
                             )}
@@ -145,8 +101,10 @@ export default function Footer() {
                     ))}
                 </nav>
 
-                <p className="text-xs font-medium tracking-wide text-muted-foreground/70 md:text-sm">
-                    © {new Date().getFullYear()} Code To Launch. All rights reserved.
+                {/* COPYRIGHT */}
+
+                <p className="text-center text-xs font-medium tracking-wide text-muted-foreground/70 sm:text-sm">
+                    © 2026 Code To Launch. All rights reserved.
                 </p>
             </div>
         </footer>
