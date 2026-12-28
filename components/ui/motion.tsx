@@ -30,6 +30,7 @@ type MotionTag = keyof typeof TAGS;
 interface MotionGroupProps {
     children: ReactNode;
     className?: string;
+    id?: string;
     as?: MotionTag;
     /** "mount" animates on load, "inView" animates when scrolled into view */
     trigger?: "mount" | "inView";
@@ -40,6 +41,7 @@ interface MotionGroupProps {
 export function MotionGroup({
     children,
     className,
+    id,
     as = "div",
     trigger = "mount",
     stagger = 0.12,
@@ -65,6 +67,7 @@ export function MotionGroup({
 
     return (
         <Tag
+            id={id}
             className={className}
             variants={variants}
             initial={reduced ? false : "hidden"}
