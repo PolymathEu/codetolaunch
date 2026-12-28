@@ -100,8 +100,6 @@ export default function Sections() {
                                 <MotionItem
                                     key={feature}
                                     as="li"
-                                    blur={2}
-                                    y={10}
                                     className="flex items-center gap-2 text-sm text-jet-ink"
                                 >
                                     <Check aria-hidden="true" className="size-4 shrink-0 text-fog" />
@@ -117,7 +115,7 @@ export default function Sections() {
                             className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-dove/70 pt-6"
                         >
                             {trustPoints.map((point) => (
-                                <MotionItem key={point} as="li" blur={2} y={10} className="text-sm text-fog">
+                                <MotionItem key={point} as="li" className="text-sm text-fog">
                                     {point}
                                 </MotionItem>
                             ))}
@@ -171,8 +169,6 @@ export default function Sections() {
                                 <MotionItem
                                     key={item}
                                     as="li"
-                                    blur={2}
-                                    y={10}
                                     className="py-4 text-lg text-jet-ink first:pt-0 last:pb-0"
                                 >
                                     {item}
@@ -210,11 +206,11 @@ export default function Sections() {
                     <MotionGroup
                         as="ul"
                         trigger="inView"
-                        stagger={0.04}
+                        stagger={0.03}
                         className="mt-8 flex flex-wrap gap-3"
                     >
                         {stack.map((item) => (
-                            <MotionItem key={item} as="li" blur={0} y={10}>
+                            <MotionItem key={item} as="li">
                                 <span className="inline-block select-none rounded-full border border-dove px-4 py-2 font-mono text-xs leading-5 text-steel transition duration-150 ease-out hover:-translate-y-0.5 hover:scale-[1.04] hover:border-fog hover:text-jet-ink active:scale-[0.97] active:duration-75 motion-reduce:transition-colors motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:active:scale-100 sm:text-sm">
                                     {item}
                                 </span>

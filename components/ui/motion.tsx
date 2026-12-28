@@ -9,6 +9,12 @@ import type { ElementType, ReactNode } from "react";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+const VIEWPORT = {
+    once: true,
+    amount: 0.15,
+    margin: "0px 0px -8% 0px",
+} as const;
+
 const TAGS = {
     div: motion.div,
     section: motion.section,
@@ -44,8 +50,8 @@ export function MotionGroup({
     id,
     as = "div",
     trigger = "mount",
-    stagger = 0.12,
-    delayChildren = 0.15,
+    stagger = 0.1,
+    delayChildren = 0.1,
 }: MotionGroupProps) {
     const reduced = useReducedMotion();
     const Tag = TAGS[as] as ElementType;
@@ -62,7 +68,7 @@ export function MotionGroup({
 
     const triggerProps =
         trigger === "inView"
-            ? { whileInView: "visible", viewport: { once: true, amount: 0.2 } }
+            ? { whileInView: "visible", viewport: VIEWPORT }
             : { animate: "visible" };
 
     return (
@@ -78,7 +84,7 @@ export function MotionGroup({
     );
 }
 
-/* ---------- Item: blur + fade + rise, inherits from MotionGroup ---------- */
+/* ---------- Item: fade + rise (blur optional, off by default) ---------- */
 
 interface MotionItemProps {
     children: ReactNode;
@@ -87,6 +93,7 @@ interface MotionItemProps {
     delay?: number;
     duration?: number;
     y?: number;
+    /** 0 disables blur. Blur is GPU-heavy, so keep it off for lists and sections. */
     blur?: number;
 }
 
@@ -95,21 +102,26 @@ export function MotionItem({
     className,
     as = "div",
     delay = 0,
-    duration = 0.7,
-    y = 18,
-    blur = 4,
+    duration = 0.6,
+    y = 16,
+    blur = 0,
 }: MotionItemProps) {
     const reduced = useReducedMotion();
     const Tag = TAGS[as] as ElementType;
+    const useBlur = blur > 0 && !reduced;
 
     const variants: Variants = {
         hidden: reduced
             ? {}
-            : { opacity: 0, y, filter: `blur(${blur}px)` },
+            : {
+                opacity: 0,
+                y,
+                ...(useBlur ? { filter: `blur(${blur}px)` } : {}),
+            },
         visible: {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
+            ...(useBlur ? { filter: "blur(0px)" } : {}),
             transition: {
                 duration: reduced ? 0 : duration,
                 delay: reduced ? 0 : delay,
@@ -136,11 +148,11 @@ export function HeroAmbient() {
             className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         >
             <motion.div
-                className="absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,var(--hero-glow,rgba(120,120,120,0.09)),transparent_70%)] blur-3xl"
-                initial={{ opacity: 0, scale: 0.85 }}
+                className="absolute left-1/2 top-0 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,var(--hero-glow,rgba(120,120,120,0.09)),transparent_70%)]"
+                initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{
-                    duration: reduced ? 0 : 1.8,
+                    duration: reduced ? 0 : 1.4,
                     ease: EASE,
                 }}
             />
