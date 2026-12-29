@@ -3,6 +3,7 @@ import {
     MotionGroup,
     MotionItem,
 } from "@/components/ui/motion";
+import { ShimmeringText } from "@/components/ui/shimmering-text";
 
 const features = [
     "Auth",
@@ -188,6 +189,7 @@ export default function Sections() {
                 </div>
             </MotionGroup>
 
+
             {/* Stack */}
             <MotionGroup
                 as="section"
@@ -199,26 +201,58 @@ export default function Sections() {
                     <MotionItem as="h2" className={HEADING_CLASS}>
                         Built with the right tools.
                     </MotionItem>
-                    <MotionItem as="p" className="mt-4 max-w-[520px] text-base leading-7 text-steel">
+
+                    <MotionItem
+                        as="p"
+                        className="mt-4 max-w-[520px] text-base leading-7 text-steel"
+                    >
                         Current stable versions. No bloat. Every library chosen for a reason.
                     </MotionItem>
 
                     <MotionGroup
                         as="ul"
                         trigger="inView"
-                        stagger={0.03}
+                        stagger={0.025}
                         className="mt-8 flex flex-wrap gap-3"
                     >
                         {stack.map((item) => (
                             <MotionItem key={item} as="li">
-                                <span className="inline-block select-none rounded-full border border-dove px-4 py-2 font-mono text-xs leading-5 text-steel transition duration-150 ease-out hover:-translate-y-0.5 hover:scale-[1.04] hover:border-fog hover:text-jet-ink active:scale-[0.97] active:duration-75 motion-reduce:transition-colors motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 motion-reduce:active:scale-100 sm:text-sm">
-                                    {item}
+                                <span
+                                    className="
+                            inline-flex select-none items-center
+                            rounded-full border border-dove
+                            px-4 py-2
+                            font-sans text-xs leading-5 sm:text-sm
+                            transition-[transform,border-color]
+                            duration-150 ease-out
+                            hover:-translate-y-0.5
+                            hover:scale-[1.04]
+                            hover:border-fog
+                            active:scale-[0.97]
+                            motion-reduce:transition-none
+                            motion-reduce:hover:transform-none
+                        "
+                                >
+                                    <ShimmeringText
+                                        text={item}
+                                        duration={3}
+                                        delay={0}
+                                        repeat
+                                        repeatDelay={3}
+                                        startOnView
+                                        once={false}
+                                        spread={2}
+                                        color="#D4D4D8"
+                                        shimmerColor="#FFFFFF"
+                                    />
                                 </span>
                             </MotionItem>
                         ))}
                     </MotionGroup>
                 </div>
             </MotionGroup>
+
+
         </>
     );
 }

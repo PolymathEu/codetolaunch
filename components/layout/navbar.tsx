@@ -170,7 +170,8 @@ export default function Navbar({
                         size="sm"
                         className="hidden h-10 min-h-10 shrink-0 text-sm transition-all duration-200 ease-out hover:opacity-90 active:scale-[0.98] md:col-start-3 md:justify-self-end md:inline-flex"
                     >
-                        Get Code To Launch                    </LinkButton>
+                        Get Code To Launch
+                    </LinkButton>
                 </div>
 
                 {/* Mobile navigation */}
@@ -218,12 +219,14 @@ export default function Navbar({
                                     ))}
                                 </div>
 
+
                                 <LinkButton
                                     href={checkoutHref}
                                     onClick={() => setMenuOpen(false)}
-                                    className="mt-5 min-h-11 w-full px-4 py-2"
+                                    className="mx-auto mt-5 flex min-h-11 w-[calc(100%-2rem)] items-center justify-center px-4 py-2"
                                 >
-                                    Get Code To Launch                                </LinkButton>
+                                    Get Code To Launch
+                                </LinkButton>
                             </div>
                         </motion.div>
                     )}
